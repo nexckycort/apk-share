@@ -19,7 +19,7 @@ cd android
 ./gradlew assembleRelease   # signed with the debug key, for local testing
 ```
 
-Store builds run on GitHub Actions with `eas build --local` and the keystore that EAS keeps for the `@vornway/apk-share` project. Push a `vX.Y.Z` tag (or run the **Release** workflow by hand) to build the AAB and publish it on the Play internal track. The workflow needs two secrets: `EXPO_TOKEN`, and `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` with a key for a service account that can release APK Share in Play Console.
+Store builds run on GitHub Actions with `eas build --local` and the keystore that EAS keeps for the `@vornway/apk-share` project. Push a `vX.Y.Z` tag (or run the **Release** workflow by hand) to build the AAB and publish it on the Play internal track. The workflow needs an `EXPO_TOKEN` secret. It uploads to Play with short-lived credentials from Google Workload Identity Federation (pool `github-actions` in the `vornway` Google Cloud project, which only trusts this repository), so no Google key is stored.
 
 ## Privacy
 

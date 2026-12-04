@@ -14,6 +14,11 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  # Lets the job ask GitHub for an OIDC token, which Google exchanges for short-lived Play credentials.
+  id-token: write
+
 jobs:
   android:
     name: Build and submit
@@ -60,11 +65,19 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      # No stored key: Workload Identity Federation trusts only this repo's workflows.
+      - id: google
+        name: Get short-lived Google credentials
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/641545270521/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: eas-play-submit@vornway.iam.gserviceaccount.com
+
       # Upload straight to Play: the EAS submission queue can sit for hours before it starts.
       - name: Upload to the Play internal track
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          serviceAccountJson: ${{ steps.google.outputs.credentials_file_path }}
           packageName: com.vornway.apkshare
           releaseFiles: ${{ runner.temp }}/apk-share.aab
           releaseName: ${{ env.VERSION }}
