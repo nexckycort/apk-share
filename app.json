@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "APK Share",
+    "slug": "apk-share",
+    "owner": "vornway",
+    "version": "1.0.0",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.vornway.apkshare"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6097e141-55a2-4afb-b826-246c2b0c0e8d"
+      }
+    }
+  }
+}
