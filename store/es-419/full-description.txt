@@ -1,0 +1,22 @@
+¿Quieres pasarle una app a alguien o guardarla para después? APK Share saca el APK de cualquier app instalada en tu celular y te deja compartirlo o guardarlo en una carpeta, en un toque.
+
+SIN ANUNCIOS, SIN CUENTAS, SIN INTERNET
+APK Share no tiene publicidad, no te pide registrarte y ni siquiera tiene permiso de internet. No recopila ningún dato.
+
+CÓMO FUNCIONA
+• Ves todas tus apps con su ícono, versión y tamaño.
+• Búscalas por nombre o por paquete, y muestra u oculta las apps del sistema.
+• Toca una app y elige:
+  – Compartir: envía el APK por WhatsApp, Telegram, Gmail, Drive, Quick Share o la app que prefieras.
+  – Guardar en Descargas: el APK queda en la carpeta Download/APK Share.
+
+QUIEN LO RECIBE NO NECESITA NADA MÁS
+El archivo es un APK normal: la otra persona lo abre y lo instala, sin instalar APK Share.
+
+BUENO SABERLO
+Algunas apps de Google Play se instalan en varios archivos. APK Share las marca como «Dividida»: solo se puede compartir su APK principal, así que es posible que no se instalen en otro celular.
+
+Comparte solo apps que tengas derecho a compartir.
+
+CÓDIGO ABIERTO
+APK Share es libre y de código abierto: https://github.com/nexckycort/apk-share

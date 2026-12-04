@@ -61,6 +61,7 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,11 +75,11 @@ fun AppsScreen(viewModel: AppsViewModel = viewModel()) {
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
+            openPackage = null
             when (event) {
                 is AppsEvent.Share -> context.startActivity(event.intent)
-                is AppsEvent.Message -> snackbar.showSnackbar(context.getString(event.text))
+                is AppsEvent.Message -> launch { snackbar.showSnackbar(context.getString(event.text)) }
             }
-            openPackage = null
         }
     }
 
