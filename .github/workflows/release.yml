@@ -60,5 +60,6 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      # The EAS submission queue can take over an hour on the free plan, so hand the upload to EAS instead of waiting for it.
       - name: Submit to the Play internal track
-        run: eas submit --platform android --profile production --path "$RUNNER_TEMP/apk-share.aab" --non-interactive
+        run: eas submit --platform android --profile production --path "$RUNNER_TEMP/apk-share.aab" --non-interactive --no-wait
