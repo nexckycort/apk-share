@@ -1,6 +1,6 @@
 name: Release
 
-# Push a vX.Y.Z tag to build the AAB on GitHub's runner with `eas build --local` and send it to the Play internal track.
+# Push a vX.Y.Z tag to build the AAB on GitHub's runner with `eas build --local` and publish it on the Play internal track.
 on:
   push:
     tags: ['v*.*.*']
@@ -51,7 +51,7 @@ jobs:
       - name: Build the AAB
         run: eas build --local --platform android --profile production --output "$RUNNER_TEMP/apk-share.aab" --non-interactive
 
-      # A --path submission doesn't keep the archive on EAS; this is the only downloadable copy.
+      # Local builds aren't stored on EAS, so this is the only downloadable copy.
       - name: Keep the AAB
         uses: actions/upload-artifact@v4
         with:
@@ -60,6 +60,13 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      # The EAS submission queue can take over an hour on the free plan, so hand the upload to EAS instead of waiting for it.
-      - name: Submit to the Play internal track
-        run: eas submit --platform android --profile production --path "$RUNNER_TEMP/apk-share.aab" --non-interactive --no-wait
+      # Upload straight to Play: the EAS submission queue can sit for hours before it starts.
+      - name: Upload to the Play internal track
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.vornway.apkshare
+          releaseFiles: ${{ runner.temp }}/apk-share.aab
+          releaseName: ${{ env.VERSION }}
+          track: internal
+          status: completed
