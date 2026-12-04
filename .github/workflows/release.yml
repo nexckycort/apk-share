@@ -51,6 +51,9 @@ jobs:
           version="${VERSION#v}"
           jq --arg version "$version" '.expo.version = $version' app.json > "$RUNNER_TEMP/app.json"
           mv "$RUNNER_TEMP/app.json" app.json
+          # EAS injects only the version code into a native project, so the version name comes from Gradle.
+          sed -i "s/versionName '[^']*'/versionName '$version'/" android/app/build.gradle
+          grep -q "versionName '$version'" android/app/build.gradle
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Build the AAB
