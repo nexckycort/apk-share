@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK Share</string>
+    <string name="search">Search apps</string>
+    <string name="show_system">System apps</string>
+    <string name="share">Share</string>
+    <string name="save">Save to Downloads</string>
+    <string name="saved">Saved to Download/APK Share</string>
+    <string name="failed">Could not copy the APK</string>
+    <string name="split_badge">Split</string>
+    <string name="split_warning">This app is installed as several files. Only the main APK can be shared, so it may not install on another phone.</string>
+    <string name="empty">No apps match your search</string>
+    <string name="share_title">Share %1$s</string>
+    <string name="version">v%1$s</string>
+</resources>

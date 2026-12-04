@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK Share</string>
+    <string name="search">Buscar apps</string>
+    <string name="show_system">Apps del sistema</string>
+    <string name="share">Compartir</string>
+    <string name="save">Guardar en Descargas</string>
+    <string name="saved">Guardado en Download/APK Share</string>
+    <string name="failed">No se pudo copiar el APK</string>
+    <string name="split_badge">Dividida</string>
+    <string name="split_warning">Esta app está instalada en varios archivos. Solo se puede compartir el APK principal, así que puede que no se instale en otro celular.</string>
+    <string name="empty">Ninguna app coincide con tu búsqueda</string>
+    <string name="share_title">Compartir %1$s</string>
+    <string name="version">v%1$s</string>
+</resources>
